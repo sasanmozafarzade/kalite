@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کالیته‌سازی دنیای کالیته</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9eef0;--card:#fff;--ink:#14272e;--mute:#5b7079;--line:#cfdadd;--main:#0f5c63;--on:#fff;--soft:#eef5f5}
+[data-theme=dark]{color-scheme:dark;--bg:#0e1a1f;--card:#16262d;--ink:#e8f1f2;--mute:#9bb2b9;--line:#2d434b;--main:#63c5c0;--on:#082326;--soft:#1d333b}
+*{box-sizing:border-box}body{margin:0;padding:20px;min-height:100vh;display:grid;grid-template-columns:minmax(0,460px);justify-content:center;align-content:center;gap:18px;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,Arial,sans-serif}
+main{width:100%;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 18px 45px #0b252c22}
+main::before{content:"";display:block;height:16px;background:repeating-linear-gradient(90deg,var(--main) 0 22px,var(--soft) 22px 30px)}
+.body{padding:26px}h2{margin:0 0 22px;font-size:25px;font-weight:800}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 7px;color:var(--mute)}
+input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:600 20px Vazirmatn,Tahoma,sans-serif}
+button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:8px;background:var(--main);color:var(--on);font:800 17px Vazirmatn,Tahoma,sans-serif;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+input:focus-visible,button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+#results{margin-top:20px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}legend{padding:0}
+.choice{display:flex;align-items:center;gap:12px;margin:0;padding:18px 16px;border:1.5px solid var(--line);border-radius:10px;font-size:18px;color:var(--ink);cursor:pointer}
+.choice input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--main)}
+.choice:has(input:checked){border-color:var(--main);background:var(--soft)}
+button.back{flex:none;width:auto;height:36px;margin:0;padding:0 14px;display:flex;align-items:center;gap:6px;border-radius:99px;border:1px solid var(--line);background:linear-gradient(135deg,#0f5c6322,#63c5c044);box-shadow:inset 0 2px 8px #0003;backdrop-filter:blur(8px);color:var(--ink);font-size:14px}
+header{text-align:center}h1{margin:8px 0 0;font-size:clamp(24px,7.5vw,32px);font-weight:800;line-height:1.5}h1 span{display:block;font-size:1.25em;color:var(--main)}
+.swatches{display:flex;justify-content:center;gap:5px}.swatches i{width:22px;height:34px;border-radius:3px 3px 11px 11px;background:var(--main);box-shadow:0 3px 8px #0003}
+.swatches i:nth-child(2){opacity:.82;height:40px}.swatches i:nth-child(3){opacity:.64;height:46px}.swatches i:nth-child(4){opacity:.46;height:40px}.swatches i:nth-child(5){opacity:.3}
+footer{text-align:center;font-size:11px;line-height:1.9;color:var(--mute)}[hidden]{display:none}
+.result{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.result output{font-size:24px;font-weight:800;color:var(--main);white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.brand{font-weight:800;font-size:19px;color:var(--main)}
+.switch{flex:none;direction:ltr;position:relative;width:72px;height:36px;margin:0;padding:0;border-radius:99px;border:1px solid var(--line);background:linear-gradient(135deg,#0f5c6322,#63c5c044);box-shadow:inset 0 2px 8px #0003;backdrop-filter:blur(8px)}
+.switch i{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:linear-gradient(145deg,#ffffffee,#ffffff66);border:1px solid #fffc;box-shadow:0 3px 8px #0004;backdrop-filter:blur(6px);color:#14272e;transition:transform .25s}
+.switch i::after{content:"☀"}[aria-checked=true] i{transform:translateX(36px)}[aria-checked=true] i::after{content:"☾"}
+@media(prefers-reduced-motion:reduce){.switch i{transition:none}}
+</style>
+<style>
+:root{--bg:#f4efe6;--card:#ffffffb8;--ink:#1a1530;--mute:#625a78;--line:#1a153022;--main:#7a3ff2;--on:#fff;--soft:#7a3ff214;--g1:#ff5fa2;--g2:#7a3ff2;--g3:#12c2c9;--g4:#ffb938}
+[data-theme=dark]{--bg:#090716;--card:#17122bb3;--ink:#f5f1ff;--mute:#aea5cc;--line:#ffffff1f;--main:#b794ff;--on:#fff;--soft:#b794ff1f}
+body{position:relative;isolation:isolate;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:85vmax;height:85vmax;border-radius:50%;filter:blur(70px);opacity:.38;animation:drift 14s ease-in-out infinite alternate}
+body::before{top:-35vmax;right:-35vmax;background:conic-gradient(var(--g1),var(--g2),var(--g3),var(--g1))}
+body::after{bottom:-45vmax;left:-35vmax;background:conic-gradient(var(--g3),var(--g4),var(--g1),var(--g3));animation-delay:-7s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) rotate(80deg)}}
+h1{font-size:clamp(20px,6vw,26px)}h1 span{font-size:1.55em;background:linear-gradient(90deg,var(--g1),var(--g4),var(--g3),var(--g2),var(--g1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.swatches{perspective:300px;height:72px;gap:3px}.swatches i,.swatches i:nth-child(n){width:30px;opacity:1;transform-origin:top;border-radius:4px 4px 16px 16px;animation:sway 2.8s ease-in-out infinite alternate}
+.swatches i:nth-child(1){height:42px;background:#ff5fa2}.swatches i:nth-child(2){height:54px;background:#c24fd0;animation-delay:-.4s}.swatches i:nth-child(3){height:66px;background:linear-gradient(#7a3ff2,#ffb938);animation-delay:-.8s}.swatches i:nth-child(4){height:54px;background:#3f8ae0;animation-delay:-1.2s}.swatches i:nth-child(5){height:42px;background:#12c2c9;animation-delay:-1.6s}
+@keyframes sway{from{transform:rotate(-6deg) rotateX(0)}to{transform:rotate(6deg) rotateX(22deg)}}
+main{border-radius:28px;border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(140deg,var(--g1),transparent 35%,transparent 65%,var(--g3)) border-box;backdrop-filter:blur(22px);box-shadow:0 30px 80px #0006}
+main::before{height:6px;background:linear-gradient(90deg,var(--g1),var(--g4),var(--g3),var(--g2))}
+input{border-radius:16px;background:var(--soft);text-align:center;font-size:26px;transition:.25s}input:focus{border-color:var(--g3);box-shadow:0 0 0 4px #12c2c933,0 0 28px #12c2c955;outline:0}
+#show,#next{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(100deg,#ff5fa2,#7a3ff2,#12a9c9);color:#fff;box-shadow:0 12px 30px #7a3ff266;transition:transform .15s}
+#show:active,#next:active{transform:scale(.96)}
+#show::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff70,transparent 65%);transform:translateX(-120%);animation:shine 3s infinite}
+@keyframes shine{60%,100%{transform:translateX(120%)}}
+.choice{border-radius:20px;padding:26px 18px;background:var(--soft);transition:.25s}.choice:has(input:checked){transform:scale(1.03);box-shadow:0 10px 30px #7a3ff255}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#results[hidden]{display:none}
+.result{flex-direction:column;justify-content:center;text-align:center;padding:16px 10px;border:1px solid var(--line);border-radius:20px;background:var(--soft);font-size:12px;color:var(--mute);animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+.result:nth-child(2){animation-delay:.08s}.result:nth-child(3){animation-delay:.16s}.result:nth-child(4){animation-delay:.24s}
+.result{min-width:0}.result output{font-size:20px;color:var(--ink);white-space:normal;max-width:100%}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.8)}}
+#view{grid-column:1/-1;min-width:0;padding:14px;border-radius:20px;background:#0d0a1d;color:#cfc7ee;text-align:center;font-size:12px}
+#rail{height:12px;border-radius:6px;background:linear-gradient(#e8c48a,#8a5a2b)}
+#stack{position:relative;z-index:0;margin:0 18px}
+#stack i{position:absolute;right:0;left:0;border-radius:0 0 12px 12px;box-shadow:0 3px 7px #0009;transform-origin:top;animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop{from{opacity:0;transform:scaleY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* عدد بزرگ، واحد کوچک در سطر جدا */
+.result output b{display:block;font-size:30px;line-height:1.3}.result output small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+#hook{display:block;margin:0 auto -9px;position:relative;z-index:1}
+#rail{height:56px;margin:0 18px;border-radius:10px 10px 3px 3px;background:linear-gradient(#f6e7c8,#dcc095);box-shadow:inset 0 0 0 4px #f6e7c8,inset 0 0 0 5px #a98a5b88,0 5px 10px #0009}
+#stack i b{position:absolute;right:6px;bottom:1px;padding:0 4px;border-radius:4px;background:#ffffffc7;color:#000;font:800 9px/11px Vazirmatn,Tahoma,sans-serif}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+#hook{margin:0 auto -16px;z-index:3;filter:drop-shadow(1px 2px 1px #0007)}
+#rail{position:relative;z-index:2;height:66px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;direction:ltr;font:400 28px/1.3 "Great Vibes",cursive;color:#5a3d1c}
+</style>
+<style>
+/* سرکالیته‌ی تخت و پهن؛ ته قلاب پشت آن پنهان است */
+#hook{margin:0 auto -12px;z-index:1;filter:none}
+#rail{z-index:2;margin:0 10px}
+#view{background:#e6e0ef;color:var(--mute);border:1px solid var(--line)}[data-theme=dark] #view{background:#0d0a1d}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<header>
+<div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<h1>کالیته‌سازی <span>دنیای کالیته</span></h1>
+</header>
+<main>
+<div class="body">
+<div class="top"><button id="theme" class="switch" type="button" role="switch" aria-label="حالت تیره"><i></i></button><button id="back" class="back" type="button" hidden><span aria-hidden="true">→</span>بازگشت</button></div>
+<section id="choose">
+<fieldset>
+<legend><h2>نوع آبشاری را انتخاب کنید</h2></legend>
+<label class="choice"><input type="radio" name="mode" value="double">آبشاری دوبل</label>
+<label class="choice"><input type="radio" name="mode" value="free">آبشاری آزاد (وِل)</label>
+</fieldset>
+<button id="next" type="button" disabled>ادامه</button>
+</section>
+<section id="calculator" hidden>
+<h2 id="heading">محاسبه جای برگ‌ها</h2>
+<label for="count">تعداد برگ آبشاری</label>
+<input id="count" type="text" inputmode="decimal" enterkeyhint="go" autocomplete="off">
+<label for="height">اندازه قد هر برگ (سانتی‌متر)</label>
+<input id="height" type="text" inputmode="decimal" enterkeyhint="go" autocomplete="off">
+<button id="show" type="button">نمایش نتایج</button>
+<section id="results" aria-live="polite" hidden>
+<div class="result"><span>جای برگ اول از ابتدای میز</span><output id="position">—</output></div>
+<div class="result"><span>فاصله‌ها</span><output id="distance">—</output></div>
+<div class="result"><span>قد تمام‌شده کالیته آبشاری</span><output id="total">—</output></div>
+<div class="result"><span>فاصله آستر از ابتدای میز</span><output id="liner">—</output></div>
+</section>
+</section>
+</div>
+</main>
+<footer>© ۱۴۰۵ ساسان مظفرزاده. تمامی حقوق این برنامه محفوظ است.<br>هرگونه کپی‌برداری، تکثیر یا انتشار بدون اجازه‌ی کتبی ممنوع است.</footer>
+<script>
+const count=document.getElementById('count'), height=document.getElementById('height');
+const position=document.getElementById('position'), distance=document.getElementById('distance');
+const total=document.getElementById('total'), liner=document.getElementById('liner');
+// ارقام نتایج مطابق ورودی: اگر هر دو عدد انگلیسی باشند انگلیسی، وگرنه فارسی
+let fa=true;
+const num=x=>fa?String(x).replace('.','٫').replace(/\d/g,c=>'۰۱۲۳۴۵۶۷۸۹'[c]):String(x);
+const fmt=n=>num(n.toFixed(1))+' سانتی‌متر';
+// ارقام فارسی و عربی و همه‌ی ممیزها (٫ / , ،) به عدد انگلیسی تبدیل می‌شوند
+const toNum=v=>{
+ const t=v.replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632)
+  .replace(/[\s\u200c\u200e\u200f]/g,'').replace(/[٫\/,،]/g,'.');
+ return /^(\d+\.?\d*|\.\d+)$/.test(t)?Number(t):NaN;
+};
+let mode='double';
+function calc(){
+ const n=toNum(count.value), h=toNum(height.value);
+ fa=/[۰-۹٠-٩]/.test(count.value+height.value);
+ if(!Number.isInteger(n)||n<2||h<0||!Number.isFinite(h)){
+  position.textContent=distance.textContent=total.textContent=liner.textContent='—';return;
+ }
+ // آبشاری آزاد به قد برگ کمتر از ۸۰ نیاز دارد؛ دوبل به کمتر از ۱۶۰
+ const base=mode==='free'?80-h:80-h/2;
+ if(base<=0){
+  position.textContent=distance.textContent=total.textContent=liner.textContent='—';return;
+ }
+ // فاصله = پایه / تعداد برگ، گرد به نزدیک‌ترین 0.5
+ const d=Math.round((base/n)*2)/2;
+ // دوبل: (قد برگ / 2) - (فاصله / 2) ، آزاد: برابر قد برگ
+ const p=mode==='free'?h:(h/2)-(d/2);
+ // جای برگ اول: فقط یک رقم اعشار نگه داشته می‌شود، بدون گرد کردن رو به بالا (8.25 → 8.2)
+ position.textContent=fmt(Math.trunc(p*10+Math.sign(p)*1e-7)/10);
+ distance.textContent=fmt(d);
+ // دوبل: (تعداد - 1) × فاصله + (قد برگ - جای برگ اول) ، آزاد: قد برگ + (تعداد - 1) × فاصله
+ const t=(n-1)*d+(mode==='free'?h:h-p);
+ total.textContent=num(Math.round(t*100)/100)+' سانتی‌متر';
+ // آستر: تا قد ۸۰ برابر صفر، بالاتر از ۸۰ برابر (قد تمام‌شده - ۸۰) + ۱
+ const tr=Math.round(t*100)/100;
+ liner.textContent=num(tr>80?Math.round((tr-80+1)*2)/2:0)+' سانتی‌متر';
+}
+const results=document.getElementById('results');
+const hide=()=>{results.hidden=true};
+count.addEventListener('input',hide);height.addEventListener('input',hide);
+document.getElementById('show').addEventListener('click',()=>{calc();results.hidden=false;results.scrollIntoView({behavior:'smooth',block:'start'})});
+// اینتر: اگر قد برگ خالی است برو به آن، وگرنه نتایج را نشان بده
+[count,height].forEach(el=>el.addEventListener('keydown',e=>{
+ if(e.key!=='Enter')return;
+ e.preventDefault();
+ if(el===count&&!height.value.trim()){height.focus();return;}
+ el.blur();document.getElementById('show').click();
+}));
+// با زدن روی هر جای کادر، عدد قبلی پاک می‌شود
+[count,height].forEach(el=>el.addEventListener('click',()=>{el.value='';hide()}));
+const choose=document.getElementById('choose'), calculator=document.getElementById('calculator');
+const next=document.getElementById('next'), heading=document.getElementById('heading');
+const radios=document.querySelectorAll('input[name=mode]');
+radios.forEach(r=>r.addEventListener('change',()=>{next.disabled=false}));
+next.addEventListener('click',()=>{
+ const picked=document.querySelector('input[name=mode]:checked');
+ if(!picked)return;
+ mode=picked.value;
+ heading.textContent='محاسبه جای برگ‌ها، '+picked.parentElement.textContent.trim();
+ hide();choose.hidden=true;calculator.hidden=false;back.hidden=false;
+});
+const back=document.getElementById('back');
+back.addEventListener('click',()=>{calculator.hidden=true;choose.hidden=false;back.hidden=true;count.value=height.value='';hide()});
+const theme=document.getElementById('theme');
+const setTheme=dark=>{document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.style.colorScheme=dark?'dark':'light';theme.setAttribute('aria-checked',dark)};
+theme.addEventListener('click',()=>setTheme(theme.getAttribute('aria-checked')!=='true'));
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+</script>
+<script>
+// نمای نمادین آبشاری
+const view=document.createElement('div');view.id='view';
+view.innerHTML='<svg id="hook" width="24" height="52" viewBox="0 0 24 52" fill="none" stroke="#d7dbe2" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M17 10C17 1 5 2 6 11C7 19 18 20 18 29C18 36 12 35 12 41L12 49"/></svg><div id="rail">Donyaye Kalite</div><div id="stack"></div><p>نمای نمادین آبشاری</p>';
+results.appendChild(view);
+document.getElementById('show').addEventListener('click',()=>{
+ const n=toNum(count.value),h=toNum(height.value),base=mode==='free'?80-h:80-h/2,st=view.querySelector('#stack');
+ st.innerHTML='';
+ view.hidden=!(Number.isInteger(n)&&n>1&&n<=200&&h>0&&base>0);
+ if(view.hidden)return;
+ const d=Math.round(base/n*2)/2,sum=h+(n-1)*d,k=d>0?Math.max(260/sum,13/d):260/sum;
+ st.style.height=sum*k+'px';
+ // ترتیب رنگ‌ها از بالا: سفید، کرم، نسکافه، زرد، نارنجی، قرمز، سبز، آبی، توسی، مشکی
+ const colors=[[0,0,96],[42,65,84],[27,38,48],[50,95,55],[27,95,55],[355,78,48],[135,58,38],[215,75,48],[220,6,56],[240,8,13]];
+ const used=Math.min(n,10);
+ for(let i=0;i<n;i++){
+  // بیشتر از ۱۰ برگ: هر رنگ چند تونالیته‌ی پشت سر هم
+  const c=n<=10?i:Math.floor(i*used/n), first=Math.ceil(c*n/used), size=n<=10?1:Math.ceil((c+1)*n/used)-first;
+  const step=size>1?(i-first)/(size-1):0;
+  const ranges=[[99,80],[91,64],[62,26],[76,40],[72,36],[68,25],[62,19],[70,24],[76,34],[26,3]];
+  const [hu,sa,li]=colors[c], [top,low]=ranges[c], l=size>1?top-(top-low)*step:li;
+  const leaf=document.createElement('i');
+  // برگ اول روی بقیه قرار می‌گیرد تا کامل و ضخیم دیده شود
+  leaf.style.cssText=`z-index:${n-i};top:${i*d*k}px;height:${h*k}px;background:linear-gradient(hsl(${hu} ${sa}% ${l}%),hsl(${hu} ${sa}% ${l*.95}%));animation-delay:${i*Math.min(.05,1.2/n)}s`;
+  const tag=document.createElement('b');tag.textContent='برگ '+(i+1);leaf.appendChild(tag);
+  st.appendChild(leaf);
+ }
+});
+// هر نتیجه: عدد در یک سطر و «سانتی‌متر» زیر آن
+document.getElementById('show').addEventListener('click',()=>{
+ [position,distance,total,liner].forEach(o=>{
+  const [value,...unit]=o.textContent.split(' ');
+  if(!unit.length)return;
+  const b=document.createElement('b'),u=document.createElement('small');
+  b.textContent=value;u.textContent=unit.join(' ');o.replaceChildren(b,u);
+ });
+});
+setTheme(true);
+</script>
+<script>if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}</script>
+</body></html>
